@@ -6,7 +6,8 @@ const About = () => {
   const resume = getResume();
   const skillGroups: [string, string[]][] = [
     ['Languages', resume.technical_skills.languages],
-    ['Frameworks & platforms', resume.technical_skills.tools],
+    ['Frameworks', resume.technical_skills.frameworks],
+    ['Tools', resume.technical_skills.tools],
     ['Databases', resume.technical_skills.databases],
   ];
 

@@ -8,6 +8,7 @@ const Home = () => {
   const project = resume.projects[0];
   const skills = [
     ...resume.technical_skills.languages,
+    ...resume.technical_skills.frameworks,
     ...resume.technical_skills.tools,
     ...resume.technical_skills.databases,
   ];
