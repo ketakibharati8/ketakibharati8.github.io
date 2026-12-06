@@ -1,213 +1,56 @@
-import { motion } from 'framer-motion';
-import { PageTransition, ContainerAnimation, ItemAnimation } from '../components/Animations';
-import { experience, education, skills, certifications, achievements } from '../data/portfolio';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { getResume } from '../data/resumeLoader';
 
 const About = () => {
-  const skillsByCategory = skills.reduce((acc: any, skill) => {
-    if (!acc[skill.category]) acc[skill.category] = [];
-    acc[skill.category].push(skill);
-    return acc;
-  }, {});
-
-  // Vite provides BASE_URL at build time; use a safe fallback for TS env typings
-  const viteBase = (import.meta as any)?.env?.BASE_URL ?? '/';
+  const resume = getResume();
+  const skillGroups: [string, string[]][] = [
+    ['Languages', resume.technical_skills.languages],
+    ['Frameworks & platforms', resume.technical_skills.tools],
+    ['Databases', resume.technical_skills.databases],
+  ];
 
   return (
-    <PageTransition>
-      <div className="min-h-screen pt-20 pb-20 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900 dark:to-primary-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <ContainerAnimation>
-            <div className="text-center mb-16">
-              <h1 className="text-4xl sm:text-5xl font-bold text-primary-700 dark:text-primary-200 mb-4 intense-heading">
-                About Me
-              </h1>
-              <p className="text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-                Software Development Engineer specializing in high-performance FinTech systems, distributed architectures, and Kafka-based data pipelines. I focus on measurable impact, clear design, and engineering that scales.
-              </p>
-            </div>
-          </ContainerAnimation>
-
-          {/* Experience */}
-          <div className="mb-20">
-            <ContainerAnimation>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Experience</h2>
-            </ContainerAnimation>
-
-            <div className="space-y-6">
-              {experience.map((job, index) => (
-                <ItemAnimation key={job.id} delay={index * 0.1}>
-                  <motion.div
-                    whileHover={{ x: 5 }}
-                    className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
-                  >
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white">{job.position}</h3>
-                        <p className="text-blue-600 dark:text-blue-400 font-medium">{job.company}</p>
-                      </div>
-                      <span className="text-sm text-gray-500 dark:text-gray-400 mt-2 md:mt-0">
-                        {job.duration}
-                      </span>
-                    </div>
-
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">{job.description}</p>
-
-                    <ul className="space-y-2 mb-4">
-                      {job.highlights.map((highlight, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0" />
-                          <span className="text-gray-600 dark:text-gray-400">{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-2">
-                      {job.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
-                </ItemAnimation>
-              ))}
-            </div>
-          </div>
-
-          {/* Education */}
-          <div className="mb-20">
-            <ContainerAnimation>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Education</h2>
-            </ContainerAnimation>
-
-            <div className="space-y-4">
-              {education.map((edu, index) => (
-                <ItemAnimation key={edu.id} delay={index * 0.1}>
-                  <motion.div
-                    whileHover={{ x: 5 }}
-                    className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
-                  >
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                        {edu.institution}
-                      </h3>
-                      <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                        {edu.year}
-                      </span>
-                    </div>
-                    <p className="text-gray-600 dark:text-gray-400 font-medium">{edu.field}</p>
-                    <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">{edu.details}</p>
-                  </motion.div>
-                </ItemAnimation>
-              ))}
-            </div>
-          </div>
-
-          {/* Skills */}
-          <div className="mb-20">
-            <ContainerAnimation>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Skills & Expertise</h2>
-            </ContainerAnimation>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Object.entries(skillsByCategory).map(([category, categorySkills]: any, catIndex) => (
-                <ItemAnimation key={category} delay={catIndex * 0.1}>
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{category}</h3>
-                    <div className="space-y-4">
-                      {categorySkills.map((skill: any) => (
-                        <div key={skill.name}>
-                          <div className="flex justify-between items-center mb-1">
-                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                              {skill.name}
-                            </span>
-                            <span className="text-xs text-gray-500 dark:text-gray-400">
-                              {skill.proficiency}%
-                            </span>
-                          </div>
-                          <div className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${skill.proficiency}%` }}
-                              transition={{ duration: 0.8, delay: 0.2 }}
-                              className="h-full bg-gradient-to-r from-blue-500 to-purple-600"
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </ItemAnimation>
-              ))}
-            </div>
-          </div>
-
-          {/* Certifications */}
-          <div className="mb-20">
-            <ContainerAnimation>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Certifications</h2>
-            </ContainerAnimation>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {certifications.map((cert, index) => (
-                <ItemAnimation key={cert} delay={index * 0.1}>
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg p-6 text-white"
-                  >
-                    <p className="font-medium">{cert}</p>
-                  </motion.div>
-                </ItemAnimation>
-              ))}
-            </div>
-          </div>
-
-          {/* Achievements */}
-          <div>
-            <ContainerAnimation>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Key Achievements</h2>
-            </ContainerAnimation>
-
-            <ul className="space-y-3">
-              {achievements.map((achievement, index) => (
-                <ItemAnimation key={index} delay={index * 0.1}>
-                  <li className="flex items-start gap-4">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                    >
-                      <span className="text-white text-sm font-bold">✓</span>
-                    </motion.div>
-                    <p className="text-gray-600 dark:text-gray-400">{achievement}</p>
-                  </li>
-                </ItemAnimation>
-              ))}
-            </ul>
-          </div>
-          {/* Small profile picture */}
-          <div className="mt-12 text-center">
-            <picture>
-              <source srcSet={`${viteBase}photo.avif`} type="image/avif" />
-              <source srcSet={`${viteBase}photo.webp`} type="image/webp" />
-              <img
-                src={`${viteBase}photo.png`}
-                alt="Profile"
-                loading="lazy"
-                width={144}
-                height={144}
-                className="w-36 h-36 rounded-full mx-auto border-2 border-gray-200 dark:border-gray-700 shadow-md object-cover"
-                style={{ backgroundColor: '#ffeb3b' }}
-              />
-            </picture>
-          </div>
+    <div className="about-page">
+      <header className="about-intro">
+        <div><p className="eyebrow">A little about me</p><h1>Curious about how<br />systems hold together.</h1>
+          <p>{resume.personal.short_bio}</p>
+          <a className="text-link" href={`mailto:${resume.personal.email}`}>Say hello <ArrowRight size={16} /></a>
         </div>
-      </div>
-    </PageTransition>
+        <img src="/ketaki-bharati.jpg" alt="Ketaki Bharati" />
+      </header>
+      <section className="about-experience">
+        <div className="about-section-title"><p className="eyebrow">Experience</p><h2>Where I’ve been<br />building.</h2></div>
+        <div className="about-entries">{resume.work_experience.map((job) => <article className="about-entry" key={job.title}>
+          <div className="about-entry-meta"><strong>{job.dates}</strong><span>{job.location}</span></div>
+          <div><h3>{job.title} <span>· {job.company}</span></h3><ul>{job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></div>
+        </article>)}</div>
+      </section>
+      <section className="about-experience" aria-labelledby="achievements-heading">
+        <div className="about-section-title">
+          <h2 id="achievements-heading">Achievements</h2>
+        </div>
+        {resume.achievements.map((achievement) => (
+          <article className="about-entry" key={achievement.title}>
+            <div className="about-entry-meta"><strong>{achievement.dates}</strong></div>
+            <div>
+              <h3>{achievement.title}</h3>
+              {achievement.description && <p className="mb-3 text-sm leading-relaxed">{achievement.description}</p>}
+              {achievement.url && (
+                <a className="text-link" href={achievement.url} target="_blank" rel="noreferrer">
+                  Visit the NSS Platform <ArrowRight size={16} />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+      <section className="about-lower">
+        <div className="about-education"><p className="eyebrow">Education</p>{resume.education.map((item) => <div key={item.institution}><h2>{item.institution}</h2><p>{item.degree}</p><span>{item.dates} · CGPA {item.cgpa}</span></div>)}</div>
+        <div className="about-skills"><p className="eyebrow">Tools I work with</p>{skillGroups.map(([group, list]) => <div className="about-skill-group" key={group}><h3>{group}</h3><div>{list.map((skill) => <span key={skill}>{skill}</span>)}</div></div>)}</div>
+      </section>
+      <div className="about-more"><span>See how that experience came together</span><Link className="text-link" to="/journey">Follow my journey <ArrowRight size={16} /></Link></div>
+    </div>
   );
 };
 

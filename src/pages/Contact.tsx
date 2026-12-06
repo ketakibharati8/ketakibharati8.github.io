@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Send, Check } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, Check } from 'lucide-react';
 import { useState } from 'react';
 import { PageTransition } from '../components/Animations';
 import { ScrollRevealWrapper } from '../components/ScrollRevealWrapper';
@@ -76,7 +76,14 @@ const Contact = () => {
       icon: MapPin,
       label: 'Location',
       value: resume.personal.location,
-      href: '#',
+      href: 'https://maps.google.com/?q=Bengaluru,Karnataka,India',
+      copyable: false,
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: resume.personal.phone,
+      href: `tel:${resume.personal.phone.replace(/-/g, '')}`,
       copyable: false,
     },
   ];

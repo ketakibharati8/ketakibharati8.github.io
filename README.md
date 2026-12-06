@@ -28,8 +28,8 @@ A production-quality, fully responsive portfolio website built with React, Vite,
 
 1. **Clone and setup**
 ```bash
-git clone https://github.com/ketakibharati8/portfolio.git
-cd portfolio
+git clone https://github.com/ketakibharati8/ketakibharati8.github.io.git
+cd ketakibharati8.github.io
 npm install
 ```
 
@@ -114,7 +114,7 @@ portfolio/
 ## Author
 
 **Ketaki Bharati**
-- Software Development Engineer
+- Software Development Engineer - 1
 - [GitHub](https://github.com/ketakibharati8)
 - [LinkedIn](https://linkedin.com/in/ketakibharati)
-- [Email](mailto:ketakisbharati@gmail.com)
+- [Email](mailto:work.ketakibharati@gmail.com)

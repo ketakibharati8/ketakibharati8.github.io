@@ -1,7 +1,6 @@
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { MagicalCursor } from './components/MagicalCursor';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -14,7 +13,6 @@ function App() {
   return (
     <Router>
       <div className="w-full min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors">
-        <MagicalCursor enabled={true} />
         <Navbar />
         <main>
           <Routes>
