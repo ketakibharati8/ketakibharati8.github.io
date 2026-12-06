@@ -8,6 +8,7 @@ on:
     branches: [ main, master ]
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -41,10 +42,37 @@ jobs:
         run: npm run build
 
       - name: Upload artifact
+        id: pages-artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
           name: ${{ env.PAGES_ARTIFACT_NAME }}
+
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
+        run: |
+          if [[ -z "$PAGES_ARTIFACT_ID" ]]; then
+            echo '::error::Pages artifact upload did not return an artifact ID.'
+            exit 1
+          fi
+
+          for attempt in {1..12}; do
+            listed_id=$(gh api --method GET \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              -f "name=$PAGES_ARTIFACT_NAME" \
+              --jq '.artifacts[] | select(.expired == false) | .id') || listed_id=''
+            if [[ "$listed_id" == "$PAGES_ARTIFACT_ID" ]]; then
+              echo "Pages artifact $PAGES_ARTIFACT_NAME is available."
+              exit 0
+            fi
+            echo "Waiting for Pages artifact metadata ($attempt/12)."
+            sleep 5
+          done
+
+          echo "::error::Pages artifact $PAGES_ARTIFACT_NAME did not become visible after 60 seconds."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
